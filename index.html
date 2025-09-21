@@ -5,15 +5,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
     <link rel="stylesheet" href="./style.css">
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
     <link rel="stylesheet" href="./swiper-bundle.min.css">
     <title>Gif</title>
 </head>
 <body>
     <div class="vids_imgs" >
+      <div class="dialogo" id="dialogo" style="display: none;">
+  <div class="dialogo-contenido">
+    <h4>¡Hemos compartido tantos días increíbles!</h4>
+    <p>Mi amor, ¿qué significa para ti este viaje juntos? 😊</p>
+    <input type="text" id="respuesta" placeholder="Escribe tu pensamiento...">
+    <button id="enviar">Enviar</button>
+    <button id="cerrar">Cerrar</button>
+  </div>
+</div>
         <i class="ri-close-line"></i>
-       <h3>Gracias Por Todo  Jennifer ♥</h3>
        <div class="card_vid ">
-        <video  class="video_je vid1_repro" muted>
+      <div class="contador-dias" id="contador">Cargando...</div>
+       <h3 >Gracias Por Todo  Anais ♥</h3>
+        <video  class="video_je vid1_repro" muted >
+            <source src="./vid1.mp4"/>
+        </video>
+         <video  class="video_je vid3_repro hidden" muted id="video_tres">
             <source src="./vid2.mp4"/>
         </video>
         <video class="vid2_repro hidden" muted id="video_dos">
@@ -26,13 +40,11 @@
        </div>
        <div class="content_imgs">
         <div class="swiper">
+          
             <div class="swiper-wrapper">
-              <div class="swiper-slide" ><img src="./img1.jpg" alt=""></div>
-              <div class="swiper-slide" ><img src="./img2.jpg" alt=""></div>
+             <div class="swiper-slide"><img src="./img1.jpg" alt=""><p class="mensaje-slide">Este día contigo fue mágico</p></div>
+             <div class="swiper-slide"><img src="./img2.jpg" alt=""><p class="mensaje-slide">Este día contigo me enamore</p></div>
               <div class="swiper-slide" ><img src="./img3.jpg" alt=""></div>
-              <div class="swiper-slide" ><img src="./img4.jpg" alt=""></div>
-              <div class="swiper-slide" ><img src="./img5.jpg" alt=""></div>
-
             </div>
             <!-- Add Pagination -->
             <div class="swiper-pagination"></div>
@@ -40,10 +52,10 @@
        </div>
    </div>
 <div class="contenedor">
-    <img src="./fondo.jpg"/>
+    <img src="./img1.jpg"/>
     <div class="contenido">
          <p class="pauta">Haz click amor ♥</p>
-         <button class="btn_start">Jennifer ♥</button>
+         <button class="btn_start">Anais ♥</button>
     </div>          
 </div>
  <script src="./swiper-bundle.min.js"></script>
@@ -56,16 +68,39 @@
       let source = document.querySelector('source');
       let vid1Re = document.querySelector('.vid1_repro');
       let vid2Re = document.getElementById('video_dos');
-
+      let vid3Re = document.getElementById('video_tres');
+      let titulo = document.querySelector('h3');
 
       
-      let words = ['Te Amo Jennifer','Te Extraño Jennifer','Porque eres mi Paraiso','Mi Lugar Favorito','Tus Ojos Son Arte','Asi que toma mi mano','Y Vamonos a Marte','Y Abrazame con todas tus fuerzas','Dueña de mis ojos ciegos','de mis labios','de mis sentimientos','Dueña de este chico raro ', 'Te amo mas que a mi vida','Gracias por hacerme sentir querido','Mi Cosita PRECIOSA'];
+      let words = [
+  "Mi amor, todavía me sorprende...",
+  "pensar que nos conocimos por Tinder...",
+  "Jamás imaginé que alguien tan especial ...",
+  "como tú llegaría a mi vida.",
+  "Al inicio no pensé que te ...",
+  "volverías tan importante para mí...",
+  "Aunque llevamos poco tiempo, ...",
+  "siento que contigo todo tie...",
+  "tiene más sentido ahora.",
+  "Cada día a tu lado me hace más feliz...",
+  "Estoy dispuesto a dar..",
+  "lo mejor de mí para que esto funcione...",
+  "Para cuidarte..",
+  "y hacerte sentir lo valiosa que eres.",
+  "Gracias por estar conmigo, por tu cariño...",
+  "Y por darme motivos para sonreír.",
+  "Eres la mujer que siempre..,",
+  "soñé tener en mi vida...",
+  "Estoy muy enamorado de ti...",
+  "mi linda otaku♡."
+];
       let contadorWords =  0;
       let wordsInterval;  
       const playVid = () =>{
-          if(vid2.paused || vid2Re.paused ){
+          if(vid2.paused || vid2Re.paused || vid3Re.paused ){
               vid2.play()
               vid2Re.play()
+              vid3Re.play()
               document.getElementById('raaa').classList.replace('ri-play-line','ri-pause-line')
               mysicBg.play();
               mysicBg.volume = '.4';
@@ -85,6 +120,7 @@
           }
             else{
               document.querySelector('h3').classList.remove('animation')
+              vid3Re.pause()
               vid2Re.pause()
               vid2.pause()
               document.getElementById('raaa').classList.replace('ri-pause-line','ri-play-line')
@@ -95,15 +131,38 @@
 
       }
       btnCardVid.addEventListener('click',function(){playVid()})
-      btnShowVid.addEventListener('click',function(){
-        document.querySelector('.vids_imgs').classList.add('active');
-        mysicBg.currentTime = 48;
-
-      })
+btnShowVid.addEventListener('click', function() {
+  confetti({
+    particleCount: 150,
+    spread: 90,
+    origin: { y: 0.6 },
+    colors: ['#ff6b6b', '#ff9ff3'],
+    shapes: ['heart']
+  });
+  particlesJS('contenedor', {
+    particles: {
+      number: { value: 80 },
+      color: { value: '#ff69b4' },
+      shape: { type: 'heart' },
+      opacity: { value: 0.7 },
+      size: { value: 5 },
+      move: { speed: 2 }
+    },
+    interactivity: { detectsOn: 'canvas' }
+  });
+  document.querySelector('.vids_imgs').classList.add('active');
+  mysicBg.currentTime = 48;
+});
 
 
       vid2.addEventListener('ended',function(){
         vid1Re.classList.add('hidden');
+        vid3Re.classList.remove('hidden');
+        vid3Re.play()
+
+      })
+      vid3Re.addEventListener('ended',function(){
+        vid3Re.classList.add('hidden');
         vid2Re.classList.remove('hidden');
         vid2Re.play()
 
@@ -111,6 +170,8 @@
       closeIcon.addEventListener('click',function(){
         vid2.classList.remove('hidden')
         vid2Re.classList.add('hidden')
+        vid3Re.classList.add('hidden')
+
         document.querySelector('.content_imgs').classList.remove('active');
         clearInterval(wordsInterval)
         document.querySelector('.vids_imgs').classList.remove('active');
@@ -118,6 +179,7 @@
         if(vid2Re.play || vid2.play){
             vid2Re.pause();
             vid2.pause();
+            vid3Re.pause();
         }
         document.getElementById('raaa').classList.replace('ri-pause-line','ri-play-line')
 
@@ -125,9 +187,18 @@
 
       vid2Re.addEventListener('ended',function(){
         if(vid1Re.ended){
+            vid1Re.classList.add('hidden');
             vid2Re.classList.add('hidden');
             document.querySelector('.content_imgs').classList.add('active');
+        vid3Re.classList.add('hidden');
 
+        document.getElementById('dialogo').style.display = 'flex';
+        }
+      })
+
+            vid3Re.addEventListener('ended',function(){
+        if(vid1Re.ended){
+            vid3Re.classList.add('hidden');
         }
       })
 
@@ -143,7 +214,70 @@
     //        contador++;
     //    }
     //   },1000)
+    document.querySelectorAll('.swiper-slide').forEach(slide => {
+  slide.addEventListener('click', function() {
+    let mensaje = slide.querySelector('.mensaje-slide');
+    mensaje.style.display = 'block';
+    setTimeout(() => {
+      mensaje.style.display = 'none';
+    }, 3000);
+  });
+});
+
+btnShowVid.addEventListener('click', function() {
+  document.querySelector('.vids_imgs').classList.add('active');
+  mysicBg.currentTime = 48;
+  const fechaInicio = new Date('2025-07-30'); // Cambia por su fecha real
+  const dias = Math.floor((new Date() - fechaInicio) / (1000 * 60 * 60 * 24));
+  let contador = 0;
+  let intervalo = setInterval(() => {
+    if (contador < dias) {
+      contador++;
+      document.getElementById('contador').textContent = `Hemos compartido ${contador} días `;
+    } else {
+      clearInterval(intervalo);
+      document.getElementById('contador').textContent +=  " ¡Gracias por estos días, mi amor!";
+      // Mostrar diálogo
+      setTimeout(() => {
+
+      }, 100); // Pequeña pausa para efecto
+    }
+  }, 150);
+});
+
+// Manejar el diálogo
+document.getElementById('enviar').addEventListener('click', function() {
+  let respuesta = document.getElementById('respuesta').value;
+  if (respuesta) {
+    // Texto completo a enviar (personalízalo)
+    let mensajeCompleto = `¡Mi amor! Acabo de ver nuestra sorpresa y quería decirte: ${respuesta} 💕 Te amo, Jennifer.`;
     
+    // Número en formato internacional (Perú: +51)
+    let numero = '51942301601'; // Sin espacios ni guiones
+    
+    // Enlace de WhatsApp (se abre en app o web)
+    let enlaceWhatsApp = `https://api.whatsapp.com/send?phone=${numero}&text=${encodeURIComponent(mensajeCompleto)}`;
+    
+    // Abre el enlace en una nueva ventana/pestaña
+    window.open(enlaceWhatsApp, '_blank');
+    
+    // Opcional: Oculta el diálogo después
+    document.getElementById('dialogo').style.display = 'none';
+    
+    // Confeti de celebración al enviar
+    confetti({
+      particleCount: 100,
+      spread: 70,
+      colors: ['#ff6b6b', '#ff9ff3'],
+      shapes: ['heart']
+    });
+  } else {
+    alert('¡Escribe algo lindo antes de enviar! 😘');
+  }
+});
+document.getElementById('cerrar').addEventListener('click', function() {
+  document.getElementById('dialogo').style.display = 'none';
+});
       /* -------------------- Swiper ------------ */
       var swiper = new Swiper('.swiper', {
       effect: 'cube',
@@ -163,7 +297,7 @@
       },
     });
  </script>
-
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 
 </body>
 </html>
